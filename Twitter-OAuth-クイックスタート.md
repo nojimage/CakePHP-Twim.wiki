@@ -44,23 +44,23 @@ AppControllerでのAuthコンポーネントの`authenticate`プロパティに`
 
 class AppController extends Controller {
 
-// …snip…
+// ...snip...
 
-	public $components = array(
-	    'Session',
-		'Auth' => array(
-			'authenticate' => array(
-				'Twim.Twitter' => array(/* options */),
-			),
-			'loginAction' => array(
-				'plugin' => 'twim',
-				'controller' => 'oauth',
-				'action' => 'login'
-			),
-		),
-	);
+    public $components = array(
+        'Session',
+	'Auth' => array(
+            'authenticate' => array(
+                'Twim.Twitter' => array(/* options */),
+            ),
+            'loginAction' => array(
+                'plugin' => 'twim',
+		'controller' => 'oauth',
+		'action' => 'login'
+            ),
+        ),
+    );
 
-// …snip...
+// ...snip...
 
 }
 ```
