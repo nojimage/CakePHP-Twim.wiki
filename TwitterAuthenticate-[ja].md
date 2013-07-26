@@ -20,6 +20,27 @@ boolean **authorize**
 
 `authenticate` を利用する場合は、Twitter側のアプリケーション設定で「Sign in with Twitter」を有効にしなければなりません。
 
+**Note**
+`TwitterAuthenticate`の`authenticate`オプションは、AuthComponent::login()を明示的に呼び出した場合に適用されます。  
+クイックスタートのように `loginAction` をTwimのOauthコントローラに指定している場合は以下のように`authenticate`をURLに加えてください。
+
+```php
+public $components = array(
+        'Session',
+	'Auth' => array(
+            'authenticate' => array(
+                'Twim.Twitter' => array(/* options */),
+            ),
+            'loginAction' => array(
+                'plugin' => 'twim',
+		'controller' => 'oauth',
+		'action' => 'login',
+		'authenticate' => true,
+            ),
+        ),
+    );
+```
+
 ## 認証情報をデータベースへ保存する
 
 認証時に`userModel`に指定したモデルのsaveメソッドが呼び出されます。  
