@@ -48,7 +48,7 @@ class AppController extends Controller {
 
     public $components = array(
         'Session',
-	'Auth' => array(
+        'Auth' => array(
             'authenticate' => array(
                 'Twim.Twitter' => array(/* options */),
             ),
