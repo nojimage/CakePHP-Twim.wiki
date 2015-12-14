@@ -54,8 +54,8 @@ class AppController extends Controller {
             ),
             'loginAction' => array(
                 'plugin' => 'twim',
-		'controller' => 'oauth',
-		'action' => 'login'
+                'controller' => 'oauth',
+                'action' => 'login',
             ),
         ),
     );
